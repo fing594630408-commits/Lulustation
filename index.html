@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>露露的阳光小站 - 温暖陪伴，向阳而生</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <h1>露露的阳光小站</h1>
+        <p>温暖陪伴，向阳而生</p>
+    </header>
+
+    <!-- 生活状态选择模态框 -->
+    <div id="statusModal" class="modal active">
+        <div class="modal-content">
+            <h2>你好</h2>
+            <p>你现在的生活状态更接近哪种？（随时可改）</p>
+            <div class="status-options">
+                <button class="status-btn" data-status="student">📚 以学习为主</button>
+                <button class="status-btn" data-status="work">💼 以工作为主</button>
+                <button class="status-btn" data-status="rest">🏠 目前在休息 / 空窗期</button>
+                <button class="status-btn" data-status="unsure">❓ 不太确定 / 不想区分</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 今日陪伴 -->
+        <section id="today" class="section">
+            <h2>今日陪伴</h2>
+            <div class="welcome-message">
+                <p id="welcomeText">你不需要解释，很高兴你来了。</p>
+            </div>
+        </section>
+
+        <!-- 温和心理自测 -->
+        <section id="assessment" class="section">
+            <h2>温和心理自测</h2>
+            <p>回答几个简单的问题，了解你现在的状态</p>
+            <div class="assessment-questions" id="assessmentQuestions">
+                <!-- 问题将通过JS动态生成 -->
+            </div>
+            <button id="startAssessment" class="btn">开始自测</button>
+            <div id="assessmentResult" class="assessment-result">
+                <!-- 结果将通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 今日状态记录 -->
+        <section id="journal" class="section">
+            <h2>今日状态记录</h2>
+            <div class="emotion-selector">
+                <p>今天的感受：</p>
+                <div class="emotion-buttons">
+                    <button class="emotion-btn" data-emotion="calm">平静</button>
+                    <button class="emotion-btn" data-emotion="tired">疲惫</button>
+                    <button class="emotion-btn" data-emotion="anxious">焦虑</button>
+                    <button class="emotion-btn" data-emotion="down">低落</button>
+                </div>
+            </div>
+            <div class="journal-input">
+                <textarea id="journalText" placeholder="想说点什么吗？（可空）"></textarea>
+                <button id="saveJournal" class="btn">保存记录</button>
+            </div>
+            <div id="journalResponse" class="journal-response">
+                <!-- 响应将通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 修复练习区 -->
+        <section id="exercises" class="section">
+            <h2>修复练习区</h2>
+            
+            <!-- 身体安抚 -->
+            <div class="exercise-category">
+                <h3>身体安抚</h3>
+                <div class="exercise-card">
+                    <h4>深呼吸练习</h4>
+                    <p>⏱ 时长：2分钟</p>
+                    <p>🪫 能量需求：低</p>
+                    <button class="btn exercise-btn" data-exercise="breathing">开始练习</button>
+                </div>
+            </div>
+
+            <!-- 情绪容纳 -->
+            <div class="exercise-category">
+                <h3>情绪容纳</h3>
+                <div class="exercise-card">
+                    <h4>感受命名</h4>
+                    <p>⏱ 时长：3分钟</p>
+                    <p>🪫 能量需求：中</p>
+                    <button class="btn exercise-btn" data-exercise="naming">开始练习</button>
+                </div>
+            </div>
+
+            <!-- 轻认知缓冲 -->
+            <div class="exercise-category">
+                <h3>轻认知缓冲</h3>
+                <div class="exercise-card">
+                    <h4>此刻观察</h4>
+                    <p>⏱ 时长：4分钟</p>
+                    <p>🪫 能量需求：中</p>
+                    <button class="btn exercise-btn" data-exercise="observation">开始练习</button>
+                </div>
+            </div>
+
+            <!-- 感受力恢复 -->
+            <div class="exercise-category">
+                <h3>感受力恢复</h3>
+                <div class="exercise-card">
+                    <h4>五感练习</h4>
+                    <p>⏱ 时长：5分钟</p>
+                    <p>🪫 能量需求：中</p>
+                    <button class="btn exercise-btn" data-exercise="senses">开始练习</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 注意力转移空间 -->
+        <section id="distraction" class="section">
+            <h2>注意力转移空间</h2>
+            <p>给自己一点时间，做些轻松的事情</p>
+            
+            <div class="distraction-options">
+                <div class="distraction-card">
+                    <h4>呼吸动画</h4>
+                    <div id="breathingAnimation" class="breathing-animation">
+                        <div class="breathing-circle"></div>
+                    </div>
+                </div>
+
+                <div class="distraction-card">
+                    <h4>数字记忆游戏</h4>
+                    <div class="memory-game">
+                        <div class="memory-display" id="memoryDisplay">点击开始游戏</div>
+                        <input type="text" id="memoryInput" placeholder="请输入你看到的数字" disabled>
+                        <div class="memory-buttons">
+                            <button class="btn" id="startMemoryGame">开始游戏</button>
+                            <button class="btn" id="checkMemoryAnswer" disabled>检查答案</button>
+                        </div>
+                        <div class="memory-score" id="memoryScore">得分：0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 每日推荐 -->
+        <section id="recommendations" class="section">
+            <h2>每日推荐</h2>
+            <p>根据你今天的状态，为你推荐一些可能会喜欢的内容</p>
+            <div id="dailyRecommendation" class="recommendation-content">
+                <!-- 推荐内容将通过JS动态生成 -->
+            </div>
+            <button id="refreshRecommendation" class="btn">换一个推荐</button>
+        </section>
+
+        <!-- 专业支持资料库 -->
+        <section id="resources" class="section">
+            <h2>专业支持资料库</h2>
+            
+            <div class="resource-category">
+                <h3>当你什么都不想做</h3>
+                <div class="resource-card">
+                    <h4>温和的开始</h4>
+                    <p>为什么适合：不需要太多能量，从微小的行动开始</p>
+                    <p>使用方式：每天选择一件简单的事情完成</p>
+                    <p><em>可跳过</em></p>
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h3>当你开始想理解自己</h3>
+                <div class="resource-card">
+                    <h4>自我探索指南</h4>
+                    <p>为什么适合：提供安全的方式了解自己的感受</p>
+                    <p>使用方式：按照自己的节奏阅读，不需要全部完成</p>
+                    <p><em>可跳过</em></p>
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h3>当你想慢慢回到生活</h3>
+                <div class="resource-card">
+                    <h4>生活重建计划</h4>
+                    <p>为什么适合：帮助你逐步恢复日常功能</p>
+                    <p>使用方式：从最容易的部分开始，不需要强迫自己</p>
+                    <p><em>可跳过</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 安全与求助 -->
+        <section id="safety" class="section">
+            <h2>安全与求助</h2>
+            <div class="safety-content">
+                <div class="hotline">
+                    <h3>心理热线</h3>
+                    <p>如果你现在很难独自承受，找人帮忙不是失败。</p>
+                    <p>全国心理援助热线：<strong>400-161-9995</strong></p>
+                    <p>服务时间：24小时</p>
+                </div>
+                <div class="emergency">
+                    <h3>紧急求助</h3>
+                    <p>如果情况紧急，请立即联系：</p>
+                    <p>紧急救援：<strong>120</strong></p>
+                    <p>报警电话：<strong>110</strong></p>
+                </div>
+                <div class="contact">
+                    <h3>联系现实中的人</h3>
+                    <p>试着联系你信任的朋友或家人，告诉他们你现在的感受。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部信息 -->
+    <footer class="footer">
+        <div class="privacy">
+            <h3>隐私与伦理声明</h3>
+            <p>本网页不替代医疗</p>
+            <p>数据仅用于陪伴优化</p>
+            <p>用户可随时删除记录</p>
+        </div>
+        <p class="copyright">© 2026 露露的阳光小站 - 温暖陪伴，向阳而生</p>
+    </footer>
+
+    <!-- 练习模态框 -->
+    <div id="exerciseModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">练习</h2>
+            <div id="modalContent">
+                <!-- 练习内容将通过JS动态生成 -->
+            </div>
+            <button id="closeModal" class="btn">关闭</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
